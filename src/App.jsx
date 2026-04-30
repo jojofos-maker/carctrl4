@@ -1,31 +1,42 @@
 import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 
 const CARS = [
-  { id:1, brand:"Volvo", model:"EX30", variant:"Plus Single Motor", type:"Elbil", hp:272, range:476, price:349900, acc:5.3, battery:69, charge:26, weight:1850, trunk:318, ncap:5, year:2024, seats:5, drive:"Forhjulsdrift", img:"\u{1F697}", color:"#4FC3F7" },
-  { id:2, brand:"Volvo", model:"EX30", variant:"Twin Motor Performance", type:"Elbil", hp:428, range:450, price:429900, acc:3.6, battery:69, charge:26, weight:1950, trunk:318, ncap:5, year:2024, seats:5, drive:"Firehjulsdrift", img:"\u{1F697}", color:"#4FC3F7" },
-  { id:3, brand:"Tesla", model:"Model Y", variant:"Long Range", type:"Elbil", hp:350, range:533, price:419900, acc:5.0, battery:75, charge:27, weight:1979, trunk:854, ncap:5, year:2024, seats:5, drive:"Firehjulsdrift", img:"\u{1F699}", color:"#EF5350" },
-  { id:4, brand:"Tesla", model:"Model 3", variant:"Highland Long Range", type:"Elbil", hp:366, range:629, price:399900, acc:4.4, battery:78.1, charge:25, weight:1828, trunk:594, ncap:5, year:2024, seats:5, drive:"Firehjulsdrift", img:"\u{1F697}", color:"#EF5350" },
-  { id:5, brand:"BMW", model:"iX3", variant:"Charged", type:"Elbil", hp:286, range:460, price:499900, acc:6.8, battery:80, charge:31, weight:2185, trunk:510, ncap:5, year:2024, seats:5, drive:"Bakhjulsdrift", img:"\u{1F698}", color:"#1E88E5" },
-  { id:6, brand:"BMW", model:"i4", variant:"eDrive40", type:"Elbil", hp:340, range:590, price:529900, acc:5.7, battery:83.9, charge:31, weight:2125, trunk:470, ncap:5, year:2024, seats:5, drive:"Bakhjulsdrift", img:"\u{1F698}", color:"#1E88E5" },
-  { id:7, brand:"Volkswagen", model:"ID.4", variant:"Pro 77 kWh", type:"Elbil", hp:286, range:520, price:399900, acc:6.7, battery:77, charge:28, weight:2124, trunk:543, ncap:5, year:2024, seats:5, drive:"Bakhjulsdrift", img:"\u{1F699}", color:"#42A5F5" },
-  { id:8, brand:"Volkswagen", model:"ID.7", variant:"Pro S", type:"Elbil", hp:286, range:700, price:549900, acc:6.5, battery:86, charge:26, weight:2190, trunk:532, ncap:5, year:2024, seats:5, drive:"Bakhjulsdrift", img:"\u{1F697}", color:"#42A5F5" },
-  { id:9, brand:"Hyundai", model:"Ioniq 5", variant:"Long Range AWD", type:"Elbil", hp:325, range:507, price:449900, acc:5.1, battery:77.4, charge:18, weight:2100, trunk:527, ncap:5, year:2024, seats:5, drive:"Firehjulsdrift", img:"\u{1F699}", color:"#26A69A" },
-  { id:10, brand:"Hyundai", model:"Ioniq 6", variant:"Long Range RWD", type:"Elbil", hp:229, range:614, price:429900, acc:7.4, battery:77.4, charge:18, weight:1985, trunk:401, ncap:5, year:2024, seats:5, drive:"Bakhjulsdrift", img:"\u{1F697}", color:"#26A69A" },
-  { id:11, brand:"Kia", model:"EV6", variant:"Long Range AWD", type:"Elbil", hp:325, range:506, price:469900, acc:5.2, battery:77.4, charge:18, weight:2090, trunk:490, ncap:5, year:2024, seats:5, drive:"Firehjulsdrift", img:"\u{1F699}", color:"#FF7043" },
-  { id:12, brand:"Kia", model:"EV9", variant:"Long Range AWD", type:"Elbil", hp:384, range:497, price:649900, acc:6.0, battery:99.8, charge:24, weight:2614, trunk:828, ncap:5, year:2024, seats:7, drive:"Firehjulsdrift", img:"\u{1F699}", color:"#FF7043" },
-  { id:13, brand:"Mercedes", model:"EQA", variant:"250+", type:"Elbil", hp:190, range:528, price:449900, acc:8.6, battery:70.5, charge:32, weight:2040, trunk:340, ncap:5, year:2024, seats:5, drive:"Forhjulsdrift", img:"\u{1F699}", color:"#78909C" },
-  { id:14, brand:"Audi", model:"Q4 e-tron", variant:"45 quattro", type:"Elbil", hp:286, range:490, price:499900, acc:6.2, battery:82, charge:28, weight:2215, trunk:520, ncap:5, year:2024, seats:5, drive:"Firehjulsdrift", img:"\u{1F699}", color:"#90A4AE" },
-  { id:15, brand:"Polestar", model:"2", variant:"Long Range Single Motor", type:"Elbil", hp:299, range:635, price:399900, acc:6.2, battery:82, charge:28, weight:2010, trunk:405, ncap:5, year:2024, seats:5, drive:"Bakhjulsdrift", img:"\u{1F697}", color:"#FFD54F" },
-  { id:16, brand:"Skoda", model:"Enyaq", variant:"iV 80", type:"Elbil", hp:204, range:537, price:389900, acc:8.4, battery:77, charge:29, weight:2084, trunk:585, ncap:5, year:2024, seats:5, drive:"Bakhjulsdrift", img:"\u{1F699}", color:"#66BB6A" },
-  { id:17, brand:"Toyota", model:"bZ4X", variant:"AWD", type:"Elbil", hp:218, range:460, price:429900, acc:6.9, battery:71.4, charge:30, weight:2010, trunk:452, ncap:5, year:2024, seats:5, drive:"Firehjulsdrift", img:"\u{1F699}", color:"#E53935" },
-  { id:18, brand:"Nissan", model:"Ariya", variant:"87 kWh e-4ORCE", type:"Elbil", hp:306, range:493, price:469900, acc:5.7, battery:87, charge:28, weight:2230, trunk:468, ncap:5, year:2024, seats:5, drive:"Firehjulsdrift", img:"\u{1F699}", color:"#B71C1C" },
-  { id:19, brand:"Ford", model:"Mustang Mach-E", variant:"Extended Range AWD", type:"Elbil", hp:351, range:540, price:479900, acc:5.4, battery:91, charge:38, weight:2260, trunk:402, ncap:5, year:2024, seats:5, drive:"Firehjulsdrift", img:"\u{1F699}", color:"#1565C0" },
-  { id:20, brand:"Xpeng", model:"G6", variant:"Long Range RWD", type:"Elbil", hp:296, range:570, price:399900, acc:6.9, battery:87.5, charge:20, weight:2065, trunk:571, ncap:5, year:2024, seats:5, drive:"Bakhjulsdrift", img:"\u{1F699}", color:"#00897B" },
-  { id:21, brand:"BYD", model:"Seal", variant:"Design AWD", type:"Elbil", hp:530, range:520, price:459900, acc:3.8, battery:82.5, charge:26, weight:2225, trunk:400, ncap:5, year:2024, seats:5, drive:"Firehjulsdrift", img:"\u{1F697}", color:"#D32F2F" },
-  { id:22, brand:"Toyota", model:"RAV4", variant:"Plug-in Hybrid", type:"Hybrid", hp:306, range:75, price:529900, acc:6.0, battery:18.1, charge:150, weight:1965, trunk:490, ncap:5, year:2024, seats:5, drive:"Firehjulsdrift", img:"\u{1F699}", color:"#E53935" },
-  { id:23, brand:"Volvo", model:"XC60", variant:"T8 Recharge", type:"Hybrid", hp:455, range:81, price:799900, acc:4.9, battery:18.8, charge:180, weight:2198, trunk:468, ncap:5, year:2024, seats:5, drive:"Firehjulsdrift", img:"\u{1F699}", color:"#4FC3F7" },
-  { id:24, brand:"BMW", model:"X3", variant:"30e xDrive", type:"Hybrid", hp:299, range:55, price:649900, acc:6.1, battery:14.3, charge:210, weight:2060, trunk:450, ncap:5, year:2024, seats:5, drive:"Firehjulsdrift", img:"\u{1F699}", color:"#1E88E5" },
+  { id:1, brand:"Volvo", model:"EX30", variant:"Plus Single Motor", type:"Elbil", hp:272, range:476, price:349900, acc:5.3, battery:69, charge:26, weight:1850, trunk:318, ncap:5, year:2024, seats:5, drive:"Forhjulsdrift", color:"#4FC3F7", imgMake:"volvo", imgFamily:"ex30" },
+  { id:2, brand:"Volvo", model:"EX30", variant:"Twin Motor Performance", type:"Elbil", hp:428, range:450, price:429900, acc:3.6, battery:69, charge:26, weight:1950, trunk:318, ncap:5, year:2024, seats:5, drive:"Firehjulsdrift", color:"#4FC3F7", imgMake:"volvo", imgFamily:"ex30" },
+  { id:3, brand:"Tesla", model:"Model Y", variant:"Long Range", type:"Elbil", hp:350, range:533, price:419900, acc:5.0, battery:75, charge:27, weight:1979, trunk:854, ncap:5, year:2024, seats:5, drive:"Firehjulsdrift", color:"#EF5350", imgMake:"tesla", imgFamily:"model-y" },
+  { id:4, brand:"Tesla", model:"Model 3", variant:"Highland Long Range", type:"Elbil", hp:366, range:629, price:399900, acc:4.4, battery:78.1, charge:25, weight:1828, trunk:594, ncap:5, year:2024, seats:5, drive:"Firehjulsdrift", color:"#EF5350", imgMake:"tesla", imgFamily:"model-3" },
+  { id:5, brand:"BMW", model:"iX3", variant:"Charged", type:"Elbil", hp:286, range:460, price:499900, acc:6.8, battery:80, charge:31, weight:2185, trunk:510, ncap:5, year:2024, seats:5, drive:"Bakhjulsdrift", color:"#1E88E5", imgMake:"bmw", imgFamily:"ix3" },
+  { id:6, brand:"BMW", model:"i4", variant:"eDrive40", type:"Elbil", hp:340, range:590, price:529900, acc:5.7, battery:83.9, charge:31, weight:2125, trunk:470, ncap:5, year:2024, seats:5, drive:"Bakhjulsdrift", color:"#1E88E5", imgMake:"bmw", imgFamily:"i4" },
+  { id:7, brand:"Volkswagen", model:"ID.4", variant:"Pro 77 kWh", type:"Elbil", hp:286, range:520, price:399900, acc:6.7, battery:77, charge:28, weight:2124, trunk:543, ncap:5, year:2024, seats:5, drive:"Bakhjulsdrift", color:"#42A5F5", imgMake:"volkswagen", imgFamily:"id.4" },
+  { id:8, brand:"Volkswagen", model:"ID.7", variant:"Pro S", type:"Elbil", hp:286, range:700, price:549900, acc:6.5, battery:86, charge:26, weight:2190, trunk:532, ncap:5, year:2024, seats:5, drive:"Bakhjulsdrift", color:"#42A5F5", imgMake:"volkswagen", imgFamily:"id.7" },
+  { id:9, brand:"Hyundai", model:"Ioniq 5", variant:"Long Range AWD", type:"Elbil", hp:325, range:507, price:449900, acc:5.1, battery:77.4, charge:18, weight:2100, trunk:527, ncap:5, year:2024, seats:5, drive:"Firehjulsdrift", color:"#26A69A", imgMake:"hyundai", imgFamily:"ioniq-5" },
+  { id:10, brand:"Hyundai", model:"Ioniq 6", variant:"Long Range RWD", type:"Elbil", hp:229, range:614, price:429900, acc:7.4, battery:77.4, charge:18, weight:1985, trunk:401, ncap:5, year:2024, seats:5, drive:"Bakhjulsdrift", color:"#26A69A", imgMake:"hyundai", imgFamily:"ioniq-6" },
+  { id:11, brand:"Kia", model:"EV6", variant:"Long Range AWD", type:"Elbil", hp:325, range:506, price:469900, acc:5.2, battery:77.4, charge:18, weight:2090, trunk:490, ncap:5, year:2024, seats:5, drive:"Firehjulsdrift", color:"#FF7043", imgMake:"kia", imgFamily:"ev6" },
+  { id:12, brand:"Kia", model:"EV9", variant:"Long Range AWD", type:"Elbil", hp:384, range:497, price:649900, acc:6.0, battery:99.8, charge:24, weight:2614, trunk:828, ncap:5, year:2024, seats:7, drive:"Firehjulsdrift", color:"#FF7043", imgMake:"kia", imgFamily:"ev9" },
+  { id:13, brand:"Mercedes-Benz", model:"EQA", variant:"250+", type:"Elbil", hp:190, range:528, price:449900, acc:8.6, battery:70.5, charge:32, weight:2040, trunk:340, ncap:5, year:2024, seats:5, drive:"Forhjulsdrift", color:"#78909C", imgMake:"mercedes-benz", imgFamily:"eqa" },
+  { id:14, brand:"Audi", model:"Q4 e-tron", variant:"45 quattro", type:"Elbil", hp:286, range:490, price:499900, acc:6.2, battery:82, charge:28, weight:2215, trunk:520, ncap:5, year:2024, seats:5, drive:"Firehjulsdrift", color:"#90A4AE", imgMake:"audi", imgFamily:"q4-e-tron" },
+  { id:15, brand:"Polestar", model:"2", variant:"Long Range Single Motor", type:"Elbil", hp:299, range:635, price:399900, acc:6.2, battery:82, charge:28, weight:2010, trunk:405, ncap:5, year:2024, seats:5, drive:"Bakhjulsdrift", color:"#FFD54F", imgMake:"polestar", imgFamily:"2" },
+  { id:16, brand:"Skoda", model:"Enyaq", variant:"iV 80", type:"Elbil", hp:204, range:537, price:389900, acc:8.4, battery:77, charge:29, weight:2084, trunk:585, ncap:5, year:2024, seats:5, drive:"Bakhjulsdrift", color:"#66BB6A", imgMake:"skoda", imgFamily:"enyaq" },
+  { id:17, brand:"Toyota", model:"bZ4X", variant:"AWD", type:"Elbil", hp:218, range:460, price:429900, acc:6.9, battery:71.4, charge:30, weight:2010, trunk:452, ncap:5, year:2024, seats:5, drive:"Firehjulsdrift", color:"#E53935", imgMake:"toyota", imgFamily:"bz4x" },
+  { id:18, brand:"Nissan", model:"Ariya", variant:"87 kWh e-4ORCE", type:"Elbil", hp:306, range:493, price:469900, acc:5.7, battery:87, charge:28, weight:2230, trunk:468, ncap:5, year:2024, seats:5, drive:"Firehjulsdrift", color:"#B71C1C", imgMake:"nissan", imgFamily:"ariya" },
+  { id:19, brand:"Ford", model:"Mustang Mach-E", variant:"Extended Range AWD", type:"Elbil", hp:351, range:540, price:479900, acc:5.4, battery:91, charge:38, weight:2260, trunk:402, ncap:5, year:2024, seats:5, drive:"Firehjulsdrift", color:"#1565C0", imgMake:"ford", imgFamily:"mustang-mach-e" },
+  { id:20, brand:"Xpeng", model:"G6", variant:"Long Range RWD", type:"Elbil", hp:296, range:570, price:399900, acc:6.9, battery:87.5, charge:20, weight:2065, trunk:571, ncap:5, year:2024, seats:5, drive:"Bakhjulsdrift", color:"#00897B", imgMake:"xpeng", imgFamily:"g6" },
+  { id:21, brand:"BYD", model:"Seal", variant:"Design AWD", type:"Elbil", hp:530, range:520, price:459900, acc:3.8, battery:82.5, charge:26, weight:2225, trunk:400, ncap:5, year:2024, seats:5, drive:"Firehjulsdrift", color:"#D32F2F", imgMake:"byd", imgFamily:"seal" },
+  { id:22, brand:"Toyota", model:"RAV4", variant:"Plug-in Hybrid", type:"Hybrid", hp:306, range:75, price:529900, acc:6.0, battery:18.1, charge:150, weight:1965, trunk:490, ncap:5, year:2024, seats:5, drive:"Firehjulsdrift", color:"#E53935", imgMake:"toyota", imgFamily:"rav4" },
+  { id:23, brand:"Volvo", model:"XC60", variant:"T8 Recharge", type:"Hybrid", hp:455, range:81, price:799900, acc:4.9, battery:18.8, charge:180, weight:2198, trunk:468, ncap:5, year:2024, seats:5, drive:"Firehjulsdrift", color:"#4FC3F7", imgMake:"volvo", imgFamily:"xc60" },
+  { id:24, brand:"BMW", model:"X3", variant:"30e xDrive", type:"Hybrid", hp:299, range:55, price:649900, acc:6.1, battery:14.3, charge:210, weight:2060, trunk:450, ncap:5, year:2024, seats:5, drive:"Firehjulsdrift", color:"#1E88E5", imgMake:"bmw", imgFamily:"x3" },
 ];
+
+const carImg = (car, angle = 23, w = 800) =>
+  `https://cdn.imagin.studio/getimage?customer=img&make=${car.imgMake}&modelFamily=${car.imgFamily}&modelYear=${car.year}&angle=${angle}&zoomType=fullscreen&width=${w}`;
+
+const CarImage = ({ car, angle = 23, w = 800, style = {} }) => {
+  const [err, setErr] = useState(false);
+  return err
+    ? <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 36, color: T.dim, ...style }}>{car.brand.slice(0,2).toUpperCase()}</div>
+    : <img src={carImg(car, angle, w)} alt={`${car.brand} ${car.model}`} onError={() => setErr(true)}
+        style={{ width: "100%", height: "100%", objectFit: "contain", ...style }} loading="lazy" />;
+};
 
 const DEFAULTS = [
   { carId:1, status:"Pr\u00f8vekj\u00f8rt", rating:4, notes:"Fin st\u00f8rrelse for byen. Litt trangt i baksetet men god kj\u00f8reopplevelse og responsiv styring.", testDriveDate:"14. mars 2026", dealer:"Bilia Sk\u00f8yen", addedAt:"2026-03-10" },
@@ -137,8 +148,8 @@ export default function CarCtrl() {
     <div style={{background:T.card,border:`1px solid ${ic?T.accent+"66":T.border}`,borderRadius:12,overflow:"hidden",transition:"all .2s",cursor:"pointer"}}
       onMouseEnter={e=>{if(!ic)e.currentTarget.style.borderColor=T.borderStrong;e.currentTarget.style.transform="translateY(-2px)";}}
       onMouseLeave={e=>{e.currentTarget.style.borderColor=ic?T.accent+"66":T.border;e.currentTarget.style.transform="translateY(0)";}}>
-      <div onClick={()=>nav("detail",car.id)} style={{height:100,background:`linear-gradient(135deg,${car.color}14,${car.color}04)`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:36,position:"relative"}}>
-        {car.img}
+      <div onClick={()=>nav("detail",car.id)} style={{height:120,background:`linear-gradient(135deg,${car.color}14,${car.color}04)`,display:"flex",alignItems:"center",justifyContent:"center",position:"relative",padding:"8px 16px",overflow:"hidden"}}>
+        <CarImage car={car} w={400}/>
         <div style={{position:"absolute",top:8,left:8,display:"flex",gap:4}}>
           {car.type==="Elbil"&&<span style={{fontSize:9,fontFamily:T.mono,padding:"2px 7px",borderRadius:8,background:T.greenDim,color:T.green}}>EV</span>}
           {il&&<span style={{fontSize:9,fontFamily:T.mono,padding:"2px 7px",borderRadius:8,background:T.accentDim,color:T.accent}}>{"\u2605"}</span>}
@@ -196,7 +207,7 @@ export default function CarCtrl() {
     <div className="fu">
       <button onClick={()=>nav("search")} style={{background:"none",border:"none",color:T.muted,fontSize:13,cursor:"pointer",fontFamily:T.sans,padding:"16px 0 12px",display:"flex",alignItems:"center",gap:6}}>{"\u2190"} Tilbake</button>
       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:24,marginBottom:24}}>
-        <div style={{height:240,background:`linear-gradient(135deg,${car.color}15,${car.color}05)`,borderRadius:14,display:"flex",alignItems:"center",justifyContent:"center",fontSize:80,border:`1px solid ${T.border}`,position:"relative"}}>{car.img}{mi&&<div style={{position:"absolute",bottom:12,right:12}}><Badge s={mi.status}/></div>}</div>
+        <div style={{height:240,background:`linear-gradient(135deg,${car.color}15,${car.color}05)`,borderRadius:14,display:"flex",alignItems:"center",justifyContent:"center",border:`1px solid ${T.border}`,position:"relative",padding:16,overflow:"hidden"}}><CarImage car={car} w={800}/>{mi&&<div style={{position:"absolute",bottom:12,right:12}}><Badge s={mi.status}/></div>}</div>
         <div style={{display:"flex",flexDirection:"column",justifyContent:"center"}}>
           <div style={{fontSize:11,fontFamily:T.mono,color:T.accent,letterSpacing:2,marginBottom:4}}>{car.brand.toUpperCase()}</div>
           <h2 style={{fontSize:28,fontWeight:600,fontFamily:T.sans,marginBottom:2,color:T.text}}>{car.model}</h2>
@@ -258,7 +269,7 @@ export default function CarCtrl() {
         <table style={{width:"100%",borderCollapse:"collapse",minWidth:480}}>
           <thead><tr><th style={{width:120,padding:14,textAlign:"left",background:T.card,borderBottom:`1px solid ${T.border}`}}></th>
             {compCars.map(car=><th key={car.id} style={{padding:"14px 10px",textAlign:"center",background:T.card,borderBottom:`1px solid ${T.border}`,borderLeft:`1px solid ${T.border}`}}>
-              <div style={{fontSize:28,marginBottom:6,cursor:"pointer"}} onClick={()=>nav("detail",car.id)}>{car.img}</div>
+              <div style={{width:80,height:50,marginBottom:6,cursor:"pointer"}} onClick={()=>nav("detail",car.id)}><CarImage car={car} w={400}/></div>
               <div style={{fontSize:10,fontFamily:T.mono,color:T.accent,letterSpacing:1}}>{car.brand.toUpperCase()}</div>
               <div style={{fontSize:14,fontWeight:500,cursor:"pointer",color:T.text}} onClick={()=>nav("detail",car.id)}>{car.model}</div>
               <div style={{fontSize:11,color:T.dim,marginBottom:6}}>{car.variant}</div>
@@ -291,7 +302,7 @@ export default function CarCtrl() {
         <div key={item.carId} className="si" style={{animationDelay:`${i*50}ms`,background:T.card,border:`1px solid ${T.border}`,borderRadius:12,padding:16,transition:"border-color .2s"}}
           onMouseEnter={e=>e.currentTarget.style.borderColor=T.borderStrong} onMouseLeave={e=>e.currentTarget.style.borderColor=T.border}>
           <div style={{display:"flex",alignItems:"center",gap:14,cursor:"pointer"}} onClick={()=>nav("detail",car.id)}>
-            <div style={{width:56,height:42,background:`linear-gradient(135deg,${car.color}15,${car.color}05)`,borderRadius:8,display:"flex",alignItems:"center",justifyContent:"center",fontSize:20,flexShrink:0}}>{car.img}</div>
+            <div style={{width:56,height:42,background:`linear-gradient(135deg,${car.color}15,${car.color}05)`,borderRadius:8,overflow:"hidden",flexShrink:0}}><CarImage car={car} angle={23} w={400}/></div>
             <div style={{flex:1,minWidth:0}}>
               <div style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}><span style={{fontSize:15,fontWeight:500,color:T.text}}>{car.brand} {car.model}</span><span style={{fontSize:12,color:T.dim}}>{car.variant}</span></div>
               <div style={{fontSize:12,color:T.dim,marginTop:2}}>{item.testDriveDate?`Pr\u00f8vekj\u00f8rt ${item.testDriveDate}${item.dealer?` \u00b7 ${item.dealer}`:""}`:item.addedAt?`Lagt til ${item.addedAt}`:item.status}</div>
